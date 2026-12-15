@@ -48,9 +48,35 @@ input,select{width:100%;background:#0a1320;border:1px solid var(--line);color:va
 .foot{margin-top:11px;color:var(--muted);font-size:9px;line-height:1.5;text-align:center;padding:0 8px}
 @media(min-width:650px){.wrap{padding:18px 16px 36px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.wide{grid-column:span 2}.sessions{grid-template-columns:repeat(3,1fr)}.top{padding:22px}.card{padding:14px}}
 
+
+.lock-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px 16px;background:radial-gradient(ellipse at 50% 0,#263a58 0,transparent 48%),#070b13}
+.lock-card{width:100%;max-width:390px;padding:25px 21px;border:1px solid #354963;border-radius:20px;background:linear-gradient(145deg,#142238,#0c1420);box-shadow:0 18px 50px #0008;text-align:center}
+.lock-brand{font-size:25px;font-weight:950;letter-spacing:.04em;color:#f1f6ff}
+.lock-brand span{color:#f2c66d}
+.lock-sub{margin:8px 0 22px;color:#9aabc1;font-size:11px;letter-spacing:.12em}
+.lock-icon{font-size:34px;margin-bottom:10px}
+.lock-card label{display:block;text-align:left;color:#9aabc1;font-size:12px;margin:0 0 5px}
+.lock-card input{margin:0 0 12px}
+.lock-card button{width:100%;padding:12px}
+.lock-error{min-height:18px;margin-top:10px;color:#ff657d;font-size:12px}
+.lock-note{margin-top:13px;color:#9aabc1;font-size:10px;line-height:1.5}
+
 </style>
 </head>
-<body><main class="wrap">
+<body>
+<section class="lock-screen" id="lockScreen">
+  <form class="lock-card" id="lockForm">
+    <div class="lock-icon">🔒</div>
+    <div class="lock-brand">XAUUSD<span>by</span>SHAK!B</div>
+    <div class="lock-sub">PRIVATE DASHBOARD ACCESS</div>
+    <label for="dashboardPass">Enter dashboard password</label>
+    <input id="dashboardPass" type="password" autocomplete="current-password" placeholder="Enter password" required>
+    <button type="submit">Unlock Dashboard</button>
+    <div class="lock-error" id="lockError" aria-live="polite"></div>
+    <div class="lock-note">This is a basic browser-side lock, not strong security. The password can be found by someone who inspects the public HTML source.</div>
+  </form>
+</section>
+<main class="wrap" id="dashboardApp" style="display:none">
 <header class="top"><div><div class="brand">XAUUSD<span>by</span>SHAK!B</div><div class="sub">GOLD SIGNAL DASHBOARD · RULE-BASED · BDT (UTC+6)</div></div><div class="pill" id="connection">● DEMO MODE</div></header>
 <section class="grid">
 <div class="card wide"><div class="label">Gold reference price · XAU/USD</div><div class="price gold" id="price">—</div><div class="muted" id="change">Connect a price source to begin</div><div class="status" id="updated">No live feed connected</div></div>
@@ -81,6 +107,28 @@ input,select{width:100%;background:#0a1320;border:1px solid var(--line);color:va
 <div class="foot">Educational tool only, not financial advice. Signals are rule-based, not AI and not guaranteed. This quote feed may differ from Exness by spread, symbol specification, liquidity and timing. Always verify the quote and levels in your Exness MT5 before considering a trade. No orders are placed. Never paste your Exness password or trading account credentials here.</div>
 </main>
 <script>
+/* BASIC LOCK ONLY: change this password before uploading if desired. */
+const DASHBOARD_PASSWORD = "SHAKIB@2026";
+const lockForm = document.getElementById("lockForm");
+const lockScreen = document.getElementById("lockScreen");
+const dashboardApp = document.getElementById("dashboardApp");
+const lockError = document.getElementById("lockError");
+function unlockDashboard(){
+  lockScreen.style.display = "none";
+  dashboardApp.style.display = "block";
+  sessionStorage.setItem("xauusd_dashboard_unlocked","yes");
+}
+if(sessionStorage.getItem("xauusd_dashboard_unlocked")==="yes") unlockDashboard();
+lockForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  const entered = document.getElementById("dashboardPass").value;
+  if(entered === DASHBOARD_PASSWORD){
+    unlockDashboard();
+  } else {
+    lockError.textContent = "Incorrect password. Please try again.";
+    document.getElementById("dashboardPass").value = "";
+  }
+});
 const $=id=>document.getElementById(id);let candles=[];
 const fmt=n=>Number.isFinite(n)?n.toFixed(2):'—';
 function bdNow(){return new Date(Date.now()+6*3600000)}

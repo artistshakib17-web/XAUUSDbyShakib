@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d16"><title>XAUUSD Signal Desk</title>
+<style>
+:root{--bg:#080d16;--panel:#111b2a;--panel2:#172438;--line:#26364d;--text:#edf4ff;--muted:#91a2b9;--gold:#e7bd67;--green:#35d39a;--red:#ff657d;--blue:#65b8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#1a2940 0,transparent 32%),var(--bg);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:850px;margin:auto;padding:16px 13px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 16px}.brand{font-weight:850;letter-spacing:.12em}.brand span{color:var(--gold)}.sub{font-size:11px;color:var(--muted);margin-top:4px}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 10px;color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:linear-gradient(145deg,var(--panel),#0e1724);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.wide{grid-column:1/-1}.label{font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.price{font-size:34px;font-weight:800;letter-spacing:-.04em;margin:5px 0}.gold{color:var(--gold)}.muted{color:var(--muted)}.signal{font-size:22px;font-weight:850;margin-top:7px}.buy{color:var(--green)}.sell{color:var(--red)}.wait{color:var(--gold)}.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #223148}.row:last-child{border:0}.val{font-weight:700;text-align:right}.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.level{background:var(--panel2);padding:10px;border-radius:10px}.level b{display:block;margin-top:5px;font-size:16px}.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--gold)}
+.tf{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.tfbox{background:var(--panel2);border-radius:9px;padding:9px}.tfbox b{display:block;margin-top:4px;font-size:12px}.sessions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.session{padding:10px 7px;background:var(--panel2);border-radius:10px}.session strong{display:block;margin:4px 0}.active{outline:1px solid var(--green);background:#12352f}
+button,input,select{font:inherit}button{background:var(--gold);border:0;border-radius:9px;padding:10px 13px;font-weight:800;color:#17130a}input,select{width:100%;background:#0a1320;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:9px;margin:6px 0 10px}.btn2{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.actions{display:flex;gap:8px;flex-wrap:wrap}.small{font-size:11px;color:var(--muted);line-height:1.5}.status{font-size:11px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:6px}.foot{margin-top:14px;color:var(--muted);font-size:10px;line-height:1.55}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wide{grid-column:span 2}.sessions{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">XAUUSD <span>SIGNAL DESK</span></div><div class="sub">RULE-BASED MARKET DASHBOARD · BDT (UTC+6)</div></div><div class="pill" id="connection">● DEMO MODE</div></header>
+<section class="grid">
+<div class="card wide"><div class="label">Gold reference price · XAU/USD</div><div class="price gold" id="price">—</div><div class="muted" id="change">Connect a price source to begin</div><div class="status" id="updated">No live feed connected</div></div>
+<div class="card"><div class="label">Automatic setup</div><div class="signal wait" id="signal">WAIT</div><div class="small" id="reason">Waiting for candle data</div></div>
+<div class="card"><div class="label">Setup confidence score</div><div class="price" id="confidence">—%</div><div class="small" id="confidenceNote">Rule checklist score, not a guaranteed win probability</div></div>
+<div class="card"><div class="label">Risk / reward plan</div><div class="price" style="font-size:25px" id="rrDisplay">1 : 2</div><div class="small">Selected target · SL uses 1.5 ATR</div></div>
+<div class="card wide"><div class="label">Historical test · same EMA 9/21 + RSI 14 + ATR 14 rules</div>
+<div class="levels">
+<div class="level"><span class="small">TESTED SIGNALS</span><b id="btTrades">—</b></div>
+<div class="level"><span class="small">HISTORICAL WIN RATE</span><b id="btWin">—</b></div>
+<div class="level"><span class="small">WINS / LOSSES</span><b id="btWL">—</b></div>
+<div class="level"><span class="small">BACKTEST STATUS</span><b id="btStatus">Waiting</b></div>
+</div><div class="small" id="btNote" style="margin-top:8px">Historical result will be calculated from the candles loaded from your selected timeframe. More candles and a larger sample are needed for meaningful results.</div></div>
+<div class="card wide"><div class="label">Trade levels · last completed candle</div><div class="levels">
+<div class="level"><span class="small">ENTRY</span><b id="entry">—</b></div><div class="level"><span class="small">STOP LOSS</span><b class="red" id="sl">—</b></div>
+<div class="level"><span class="small">TAKE PROFIT 1</span><b class="green" id="tp1">—</b></div><div class="level"><span class="small">TAKE PROFIT 2</span><b class="green" id="tp2">—</b></div>
+<div class="level"><span class="small">TAKE PROFIT 3</span><b class="green" id="tp3">—</b></div><div class="level"><span class="small">RISK DISTANCE</span><b id="risk">—</b></div></div></div>
+<div class="card wide"><div class="label">Multi-timeframe trend · EMA 20 / 50</div><div class="tf" id="trends"></div></div>
+<div class="card wide"><div class="label">Trading sessions · Bangladesh time</div><div class="sessions" id="sessions"></div><div class="small" style="margin-top:9px" id="overlap">Session clock uses reference windows; DST may shift London / New York.</div></div>
+<div class="card wide"><div class="label">Support & resistance · recent 50 candles</div><div class="row"><span>Resistance</span><b id="resistance">—</b></div><div class="row"><span>Support</span><b id="support">—</b></div></div>
+<div class="card wide"><div class="label">Price data connection</div><div class="small">For candle-based signals, connect a Twelve Data API key. The browser requests XAU/USD candles for the selected timeframe and calculates EMA 9/21, RSI 14 and ATR 14 locally. It then tests the same rules on the available historical candles. API availability and free-plan limits depend on your provider account.</div>
+<label class="small" for="apikey">Twelve Data API key</label><input id="apikey" type="password" autocomplete="off" placeholder="Paste your API key (stored only in this browser)">
+<label class="small" for="interval">Signal candle timeframe</label><select id="interval"><option value="1min">1 minute (M1)</option><option value="5min" selected>5 minutes (M5)</option><option value="15min">15 minutes (M15)</option><option value="30min">30 minutes (M30)</option><option value="1h">1 hour (H1)</option><option value="4h">4 hours (H4)</option><option value="1day">1 day (D1)</option></select>
+<label class="small" for="rrSelect">Risk / reward target</label><select id="rrSelect"><option value="1">1 : 1</option><option value="2" selected>1 : 2</option><option value="3">1 : 3</option></select>
+<label class="small" for="minScore">Minimum setup score to show BUY / SELL</label><select id="minScore"><option value="60">60%</option><option value="70">70%</option><option value="80" selected>80%</option><option value="90">90%</option><option value="100">100%</option></select>
+<div class="actions"><button id="connect">Connect / Refresh</button><button class="btn2" id="demo">Show demo example</button><button class="btn2" id="clear">Clear key</button></div><div class="status" id="feedstatus">Not connected. Demo values are not real market signals.</div></div>
+</section>
+<div class="foot">Educational tool only, not financial advice. Signals are rule-based, not AI and not guaranteed. This quote feed may differ from Exness by spread, symbol specification, liquidity and timing. Always verify the quote and levels in your Exness MT5 before considering a trade. No orders are placed. Never paste your Exness password or trading account credentials here.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let candles=[];
+const fmt=n=>Number.isFinite(n)?n.toFixed(2):'—';
+function bdNow(){return new Date(Date.now()+6*3600000)}
+function sessionRender(){let d=bdNow(),m=d.getUTCHours()*60+d.getUTCMinutes();let defs=[['ASIA','06:00–15:00',360,900],['LONDON','14:00–23:00',840,1380],['NEW YORK','19:00–04:00',1140,240]];let active=[];$('sessions').innerHTML=defs.map(([n,t,s,e])=>{let on=s<e?(m>=s&&m<e):(m>=s||m<e);if(on)active.push(n);return `<div class="session ${on?'active':''}"><span class="small">${n}</span><strong>${t}</strong><span class="small">${on?'ACTIVE':'INACTIVE'}</span></div>`}).join('');$('overlap').textContent=active.length>1?'Active overlap: '+active.join(' + '):active.length?'Active session: '+active[0]:'No listed session active';}
+function ema(a,p){let k=2/(p+1),v=a[0];for(let i=1;i<a.length;i++)v=a[i]*k+v*(1-k);return v}
+function rsi(c,p=14){let g=0,l=0;for(let i=c.length-p;i<c.length;i++){let d=c[i]-c[i-1];if(d>0)g+=d;else l-=d}if(l===0)return 100;return 100-100/(1+(g/p)/(l/p))}
+function atr(cs,p=14){let sum=0;for(let i=cs.length-p;i<cs.length;i++){let c=cs[i],prev=cs[i-1];sum+=Math.max(c.high-c.low,Math.abs(c.high-prev.close),Math.abs(c.low-prev.close))}return sum/p}
+function calcSignal(closed){
+ let cl=closed.map(x=>x.close),last=closed[closed.length-1];
+ let fast=ema(cl.slice(-80),9),slow=ema(cl.slice(-100),21),rv=rsi(cl),av=atr(closed);
+ let prevRsi=rsi(cl.slice(0,-1));
+ let up=fast>slow,down=fast<slow;
+ let buyChecks=[up,rv>50,last.close>fast,rv>prevRsi,av>0];
+ let sellChecks=[down,rv<50,last.close<fast,rv<prevRsi,av>0];
+ let buyScore=buyChecks.filter(Boolean).length*20;
+ let sellScore=sellChecks.filter(Boolean).length*20;
+ let dir=buyScore>=sellScore?'BUY':'SELL',score=Math.max(buyScore,sellScore);
+ if((dir==='BUY'&&!up)||(dir==='SELL'&&!down))dir='WAIT';
+ if(score<Number($('minScore').value))dir='WAIT';
+ return {dir,score,fast,slow,rv,av,last};
+}
+function backtest(cs,rr){
+ let wins=0,losses=0,signals=0,ambiguous=0;
+ // Each historical signal is evaluated on the next candle; if SL and TP hit in one candle, count SL first.
+ for(let i=60;i<cs.length-1;i++){
+   let hist=cs.slice(0,i+1),sig=calcSignal(hist);
+   if(sig.dir==='WAIT'||sig.score<Number($('minScore').value))continue;
+   let entry=cs[i+1].open,dist=1.5*sig.av;
+   if(!Number.isFinite(dist)||dist<=0)continue;
+   let sl=sig.dir==='BUY'?entry-dist:entry+dist;
+   let tp=sig.dir==='BUY'?entry+dist*rr:entry-dist*rr;
+   let outcome=null;
+   for(let j=i+1;j<cs.length;j++){
+     let c=cs[j],hitSL=sig.dir==='BUY'?c.low<=sl:c.high>=sl;
+     let hitTP=sig.dir==='BUY'?c.high>=tp:c.low<=tp;
+     if(hitSL&&hitTP){outcome='L';ambiguous++;break;}
+     if(hitSL){outcome='L';break;}
+     if(hitTP){outcome='W';break;}
+   }
+   if(outcome){signals++;if(outcome==='W')wins++;else losses++;}
+ }
+ return {wins,losses,signals,ambiguous,rate:signals?wins/signals*100:0};
+}
+function analyse(cs){
+ if(cs.length<80)throw Error('At least 80 candles required for this strategy and history test.');
+ let closed=cs.slice(0,-1),sig=calcSignal(closed),{dir,score,fast,slow,rv,av,last}=sig;
+ $('signal').textContent=dir;$('signal').className='signal '+(dir==='BUY'?'buy':dir==='SELL'?'sell':'wait');
+ $('confidence').textContent=score+'%';
+ $('confidenceNote').textContent='Setup score: '+Math.round(score/20)+' of 5 rule checks met · not win probability';
+ $('reason').textContent=`EMA 9 ${fmt(fast)} · EMA 21 ${fmt(slow)} · RSI ${fmt(rv)} · ATR ${fmt(av)} · threshold ${$('minScore').value}%`;
+ let rr=Number($('rrSelect').value);$('rrDisplay').textContent='1 : '+rr;
+ let entry=last.close,sl=dir==='BUY'?entry-1.5*av:dir==='SELL'?entry+1.5*av:NaN,risk=Math.abs(entry-sl);
+ $('entry').textContent=dir==='WAIT'?'—':fmt(entry);$('sl').textContent=dir==='WAIT'?'—':fmt(sl);
+ $('tp1').textContent=dir==='WAIT'?'—':fmt(dir==='BUY'?entry+risk:entry-risk);
+ $('tp2').textContent=dir==='WAIT'?'—':fmt(dir==='BUY'?entry+2*risk:entry-2*risk);
+ $('tp3').textContent=dir==='WAIT'?'—':fmt(dir==='BUY'?entry+3*risk:entry-3*risk);
+ $('risk').textContent=dir==='WAIT'?'—':fmt(risk);
+ let recent=closed.slice(-50);$('resistance').textContent=fmt(Math.max(...recent.map(x=>x.high)));$('support').textContent=fmt(Math.min(...recent.map(x=>x.low)));
+ let bt=backtest(cs,rr);$('btTrades').textContent=bt.signals;$('btWin').textContent=bt.signals?bt.rate.toFixed(1)+'%':'Not enough';
+ $('btWL').textContent=bt.wins+' / '+bt.losses;$('btStatus').textContent=bt.signals>=30?'Calculated':'Small sample';
+ $('btNote').textContent=`Same rules · ${$('interval').value} · RR 1:${rr} · ${bt.ambiguous} candles touched SL and TP together (counted as loss). This is a simple candle backtest; spread, slippage, commission and intrabar order are not fully modeled.`;
+}
+async function fetchCandles(){let key=$('apikey').value.trim();if(!key)throw Error('Enter a Twelve Data API key first.');let interval=$('interval').value;let url=`https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=${interval}&outputsize=5000&apikey=${encodeURIComponent(key)}`;let r=await fetch(url);if(!r.ok)throw Error('Price provider HTTP '+r.status);let j=await r.json();if(j.status==='error'||!j.values)throw Error(j.message||'No candle data returned. Check API key, symbol and plan.');return j.values.reverse().map(v=>({open:+v.open,high:+v.high,low:+v.low,close:+v.close,time:v.datetime}));}
+async function connect(){$('feedstatus').textContent='Connecting to price provider…';try{candles=await fetchCandles();let last=candles[candles.length-1];$('price').textContent=fmt(last.close);$('change').textContent='XAU/USD · '+$('interval').value+' candles · indicative provider feed';$('updated').textContent='Updated: '+last.time+' · browser local time';$('connection').textContent='● CONNECTED';$('connection').style.color='var(--green)';analyse(candles);$('feedstatus').textContent='Connected. Refresh manually to request latest candles; provider limits may apply.';}catch(e){$('feedstatus').textContent='Connection error: '+e.message;$('connection').textContent='● NOT CONNECTED';$('connection').style.color='var(--red)';}}
+function demo(){let base=3300,cs=[];for(let i=0;i<100;i++){let c=base+i*.7+Math.sin(i/4)*2;cs.push({open:c-.4,high:c+1.2,low:c-1.1,close:c,time:'DEMO'})}candles=cs;$('price').textContent=fmt(cs.at(-1).close);$('change').textContent='DEMO ONLY · fabricated sample candles';$('updated').textContent='Not live market data';$('connection').textContent='● DEMO MODE';$('connection').style.color='var(--gold)';analyse(cs);$('feedstatus').textContent='Demo example only. Do not trade from demo values.';}
+$('rrSelect').onchange=()=>{if(candles.length)analyse(candles)};$('minScore').onchange=()=>{if(candles.length)analyse(candles)};$('connect').onclick=connect;$('demo').onclick=demo;$('clear').onclick=()=>{$('apikey').value='';$('feedstatus').textContent='API key cleared from the form.'};sessionRender();setInterval(sessionRender,15000);$('trends').innerHTML='<div class="tfbox" style="grid-column:1/-1"><span class="small">SELECTED TIMEFRAME</span><b class="muted">The signal and historical test use the same selected timeframe above.</b></div>';
+</script></body></html>

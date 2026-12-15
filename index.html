@@ -2,19 +2,56 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d16"><title>XAUUSD Signal Desk</title>
+<meta name="theme-color" content="#080d16"><title>XAUUSDbySHAK!B · Gold Signal Dashboard</title>
 <style>
-:root{--bg:#080d16;--panel:#111b2a;--panel2:#172438;--line:#26364d;--text:#edf4ff;--muted:#91a2b9;--gold:#e7bd67;--green:#35d39a;--red:#ff657d;--blue:#65b8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#1a2940 0,transparent 32%),var(--bg);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:850px;margin:auto;padding:16px 13px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 16px}.brand{font-weight:850;letter-spacing:.12em}.brand span{color:var(--gold)}.sub{font-size:11px;color:var(--muted);margin-top:4px}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 10px;color:var(--muted);font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:linear-gradient(145deg,var(--panel),#0e1724);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.wide{grid-column:1/-1}.label{font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.price{font-size:34px;font-weight:800;letter-spacing:-.04em;margin:5px 0}.gold{color:var(--gold)}.muted{color:var(--muted)}.signal{font-size:22px;font-weight:850;margin-top:7px}.buy{color:var(--green)}.sell{color:var(--red)}.wait{color:var(--gold)}.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #223148}.row:last-child{border:0}.val{font-weight:700;text-align:right}.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.level{background:var(--panel2);padding:10px;border-radius:10px}.level b{display:block;margin-top:5px;font-size:16px}.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--gold)}
-.tf{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.tfbox{background:var(--panel2);border-radius:9px;padding:9px}.tfbox b{display:block;margin-top:4px;font-size:12px}.sessions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.session{padding:10px 7px;background:var(--panel2);border-radius:10px}.session strong{display:block;margin:4px 0}.active{outline:1px solid var(--green);background:#12352f}
-button,input,select{font:inherit}button{background:var(--gold);border:0;border-radius:9px;padding:10px 13px;font-weight:800;color:#17130a}input,select{width:100%;background:#0a1320;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:9px;margin:6px 0 10px}.btn2{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.actions{display:flex;gap:8px;flex-wrap:wrap}.small{font-size:11px;color:var(--muted);line-height:1.5}.status{font-size:11px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:6px}.foot{margin-top:14px;color:var(--muted);font-size:10px;line-height:1.55}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wide{grid-column:span 2}.sessions{grid-template-columns:repeat(3,1fr)}}
+
+:root{--bg:#070b13;--panel:#101a29;--panel2:#17263a;--line:#293c55;--text:#f1f6ff;--muted:#9aabc1;--gold:#f2c66d;--green:#35d39a;--red:#ff657d;--blue:#65b8ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -12%,#263a58 0,transparent 42%),linear-gradient(180deg,#080e19 0%,var(--bg) 55%);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:12px 11px 28px}
+.top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;margin:4px 0 13px;padding:18px 12px 15px;border:1px solid #354963;border-radius:18px;background:linear-gradient(135deg,rgba(27,43,65,.96),rgba(12,20,32,.96));box-shadow:0 12px 32px #0005;position:relative;overflow:hidden}
+.top:before{content:"";position:absolute;inset:0 15% auto;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.brand{font-size:clamp(24px,7vw,36px);font-weight:950;letter-spacing:.045em;line-height:1.15;text-shadow:0 2px 18px #e7bd6740}
+.brand span{color:var(--gold)}
+.sub{font-size:10px;letter-spacing:.14em;color:var(--muted);margin-top:6px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:6px 11px;color:var(--muted);font-size:10px;background:#091321}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.card{background:linear-gradient(145deg,rgba(17,28,44,.98),rgba(12,20,32,.98));border:1px solid var(--line);border-radius:13px;padding:11px;min-width:0;box-shadow:0 5px 16px #0002}
+.wide{grid-column:1/-1}
+.label{font-size:9px;letter-spacing:.11em;color:var(--muted);text-transform:uppercase}
+.price{font-size:29px;font-weight:850;letter-spacing:-.04em;margin:3px 0}
+.gold{color:var(--gold)}.muted{color:var(--muted)}
+.signal{font-size:20px;font-weight:900;margin-top:5px}
+.buy{color:var(--green)}.sell{color:var(--red)}.wait{color:var(--gold)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #223148}
+.row:last-child{border:0}.val{font-weight:700;text-align:right}
+.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+.level{background:var(--panel2);padding:8px;border-radius:8px}
+.level b{display:block;margin-top:3px;font-size:14px}
+.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--gold)}
+.tf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.tfbox{background:var(--panel2);border-radius:8px;padding:8px}
+.tfbox b{display:block;margin-top:3px;font-size:11px}
+.sessions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.session{padding:8px 6px;background:var(--panel2);border-radius:8px}
+.session strong{display:block;margin:3px 0;font-size:12px}
+.active{outline:1px solid var(--green);background:#12352f}
+button,input,select{font:inherit}
+button{background:var(--gold);border:0;border-radius:8px;padding:9px 11px;font-weight:850;color:#17130a}
+input,select{width:100%;background:#0a1320;border:1px solid var(--line);color:var(--text);padding:10px;border-radius:8px;margin:5px 0 8px}
+.btn2{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.small{font-size:10px;color:var(--muted);line-height:1.45}
+.status{font-size:10px;color:var(--muted);margin-top:7px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:6px}
+.foot{margin-top:11px;color:var(--muted);font-size:9px;line-height:1.5;text-align:center;padding:0 8px}
+@media(min-width:650px){.wrap{padding:18px 16px 36px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.wide{grid-column:span 2}.sessions{grid-template-columns:repeat(3,1fr)}.top{padding:22px}.card{padding:14px}}
+
 </style>
 </head>
 <body><main class="wrap">
-<header class="top"><div><div class="brand">XAUUSD <span>SIGNAL DESK</span></div><div class="sub">RULE-BASED MARKET DASHBOARD · BDT (UTC+6)</div></div><div class="pill" id="connection">● DEMO MODE</div></header>
+<header class="top"><div><div class="brand">XAUUSD<span>by</span>SHAK!B</div><div class="sub">GOLD SIGNAL DASHBOARD · RULE-BASED · BDT (UTC+6)</div></div><div class="pill" id="connection">● DEMO MODE</div></header>
 <section class="grid">
 <div class="card wide"><div class="label">Gold reference price · XAU/USD</div><div class="price gold" id="price">—</div><div class="muted" id="change">Connect a price source to begin</div><div class="status" id="updated">No live feed connected</div></div>
 <div class="card"><div class="label">Automatic setup</div><div class="signal wait" id="signal">WAIT</div><div class="small" id="reason">Waiting for candle data</div></div>
